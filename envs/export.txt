@@ -1,0 +1,5 @@
+# LiteRT export; install the platform-specific torch/torchvision build first.
+-r train.txt
+onnx>=1.15
+litert-torch==0.9.4
+ai-edge-quantizer==0.9.0

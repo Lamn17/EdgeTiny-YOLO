@@ -1,0 +1,8 @@
+# Jetson Xavier NX, TensorRT FP16. Template: point base_640 at the engine built on the board.
+device: jetson
+backend: tensorrt
+description: "Jetson Xavier NX, TensorRT FP16 engine built on the board with trtexec"
+artifacts:
+  base_640: ${DYSOD_ARTIFACT_ROOT:-artifacts}/edgetiny_yolo_640_fp16.engine
+expected_sdk_version: "10.3.0"
+precision: fp16

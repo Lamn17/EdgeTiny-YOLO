@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dysod"
+version = "0.1.0"
+description = "EdgeTiny-YOLO: tiny-object detection for UAV imagery on INT8 edge accelerators -- training, export and on-board evaluation on Hailo-8, Qualcomm HTP and Jetson"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "TBD by project owner" }
+dependencies = [
+  "numpy>=1.24",
+  "pydantic>=2.5",
+  "pyyaml>=6.0",
+  "pillow>=10.0",
+  "opencv-python-headless>=4.8",
+]
+
+[project.optional-dependencies]
+parquet = ["pyarrow>=14"]
+remote = ["paramiko>=3"]
+reference = ["onnxruntime>=1.17"]
+dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10", "types-PyYAML", "pyarrow>=14", "onnx>=1.15", "onnxruntime>=1.17"]
+
+[project.scripts]
+dysod = "cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+py-modules = ["cli", "configuration", "records", "record_io"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "hardware: requires a physical edge device and vendor SDK (skipped, never passed, when unavailable)",
+]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "NPY"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true

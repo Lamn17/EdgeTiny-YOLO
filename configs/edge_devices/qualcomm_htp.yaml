@@ -1,0 +1,8 @@
+# RUBIK Pi 3 (QCS6490) Hexagon Tensor Processor V68, INT8. Template: point base_640 at the TFLite model.
+device: qualcomm
+backend: qnn
+description: "RUBIK Pi 3 (QCS6490) HTP V68, headless INT8 TFLite + QNN delegate (scripts/export/export_litert.py)"
+artifacts:
+  base_640: ${DYSOD_ARTIFACT_ROOT:-artifacts}/edgetiny_yolo_headless_int8_640.tflite
+expected_sdk_version: "2.46.0"
+precision: int8

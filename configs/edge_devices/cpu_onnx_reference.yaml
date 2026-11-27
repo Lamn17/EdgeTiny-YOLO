@@ -1,0 +1,7 @@
+# Host CPU, FP32 ONNX Runtime: the accuracy reference, never reported as an accelerator result.
+device: reference
+backend: onnxruntime-cpu
+description: "FP32 ONNX on the host CPU: accuracy reference, never an accelerator result"
+artifacts:
+  base_640: ${DYSOD_ARTIFACT_ROOT:-artifacts}/edgetiny_yolo_640.onnx
+precision: fp32

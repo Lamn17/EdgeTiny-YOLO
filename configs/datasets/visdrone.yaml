@@ -1,0 +1,17 @@
+# VisDrone2019-DET. The human owner must verify license terms and set license_checked_by_owner.
+name: visdrone2019-det
+format: visdrone
+root: ${DYSOD_DATA_ROOT}/VisDrone_original   # e.g. DYSOD_DATA_ROOT=/mnt/e/VisDrone
+manifest_dir: ${DYSOD_MANIFEST_ROOT:-data/manifests}/visdrone2019-det
+splits:
+  train: VisDrone2019-DET-train
+  val: VisDrone2019-DET-val
+  test: VisDrone2019-DET-test-dev
+ignore_category_ids: [0]             # "ignored regions"
+drop_category_ids: [11]              # "others" -- decision to confirm with the owner
+category_id_offset: 1
+# First stem field = scene/sequence id (checked 2026-10-12: train has 208 ids, val 76, test-dev 61;
+# 24 ids are shared by official train and val, 0 by train and test-dev).
+group_id_regex: '^([0-9]+)_'
+cross_split_groups: report          # official splits are fixed; overlap is recorded, not "fixed"
+license_checked_by_owner: true          # confirmed by owner 2026-10-13 (academic use)

@@ -1,0 +1,8 @@
+# Raspberry Pi 5 + Hailo-8 M.2, INT8. Template: point base_640 at the HEF of the model under test.
+device: hailo
+backend: hailort
+description: "Raspberry Pi 5 + Hailo-8, HEF INT8 (DFC 3.34, scripts/export/compile_hailo.py)"
+artifacts:
+  base_640: ${DYSOD_ARTIFACT_ROOT:-artifacts}/edgetiny_yolo_640.hef
+expected_sdk_version: "4.23.0"
+precision: int8

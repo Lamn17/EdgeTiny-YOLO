@@ -1,0 +1,2 @@
+# GPU training; install the platform-specific torch/torchvision build first.
+ultralytics==8.4.175

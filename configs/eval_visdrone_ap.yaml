@@ -1,0 +1,18 @@
+# Main experiment config (VisDrone2019-DET). Paths resolve via environment variables.
+name: visdrone_ap_eval
+seed: 0
+dataset_config: datasets/visdrone.yaml          # relative to this file
+results_dir: ${DYSOD_RESULTS_DIR:-results}
+model:
+  name: yolov8n                       # candidate only; subject to export/compile checks per SDK
+  num_classes: 10
+  class_names: [pedestrian, people, bicycle, car, van, truck, tricycle, awning-tricycle, bus, motor]
+  base_input_hw: [640, 640]
+  conf_threshold: 0.001                # AP evaluation: keep low-confidence detections
+  nms_iou: 0.7
+  max_detections: 300
+  clip_boxes_to_image: true
+small_objects:
+  small_max_area_px: 1024            # COCO-style 32^2 in ORIGINAL pixels; declare harmonized bins separately
+  tiny_max_area_px: 256
+  match_iou: 0.5

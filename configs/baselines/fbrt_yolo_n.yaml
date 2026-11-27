@@ -1,0 +1,37 @@
+# FBRT-YOLO-N baseline (Xiao et al., AAAI 2025), re-implemented from the authors' yolov8.yaml at scale n
+# (width 0.25, depth 0.33) with absolute channels. Blocks: src/detection/fbrt_blocks.py (register() first).
+# The authors' Down(c_in, c_out) block = Conv 3x3 s2 grouped (g = c_in/2, no act) + Conv 1x1 -> written as
+# two Conv rows. Backbone stops at stride 16; Detect on P3 (s8) and P4 (s16), as in the original.
+# No COCO checkpoint exists: trained from scratch (authors' setting), the only exception to COCO init.
+nc: 10
+scales:
+  n: [0.33, 1.00, 1024]
+backbone:
+  - [-1, 1, Conv, [16, 3, 2]]  # 0 s2
+  - [-1, 1, Conv, [32, 3, 2]]  # 1 s4
+  - [-1, 1, FCM_3, [32]]  # 2
+  - [-1, 1, Conv, [32, 3, 2, 1, 16, 1, false]]  # 3 Down (a) s8
+  - [-1, 1, Conv, [64, 1, 1]]  # 4 Down (b)
+  - [-1, 1, FCM_2, [64]]  # 5
+  - [-1, 1, Conv, [64, 3, 2, 1, 32, 1, false]]  # 6 Down (a) s16
+  - [-1, 1, Conv, [128, 1, 1]]  # 7 Down (b)
+  - [-1, 1, FCM_1, [128]]  # 8
+  - [-1, 1, Pzconv, [128]]  # 9 MKP
+  - [-1, 1, FCM, [128]]  # 10
+  - [-1, 1, SPPF, [128, 5]]  # 11
+head:
+  - [-1, 1, nn.Upsample, [null, 2, nearest]]  # 12 s8
+  - [[-1, 5], 1, Concat, [1]]  # 13
+  - [-1, 3, C2f, [64]]  # 14
+  - [-1, 1, nn.Upsample, [null, 2, nearest]]  # 15 s4
+  - [[-1, 2], 1, Concat, [1]]  # 16
+  - [-1, 3, C2f, [32]]  # 17
+  - [-1, 1, Conv, [32, 3, 2, 1, 16, 1, false]]  # 18 Down (a) s8
+  - [-1, 1, Conv, [64, 1, 1]]  # 19 Down (b)
+  - [[-1, 14], 1, Concat, [1]]  # 20
+  - [-1, 3, C2f, [64]]  # 21 P3
+  - [-1, 1, Conv, [64, 3, 2, 1, 32, 1, false]]  # 22 Down (a) s16
+  - [-1, 1, Conv, [128, 1, 1]]  # 23 Down (b)
+  - [[-1, 11], 1, Concat, [1]]  # 24
+  - [-1, 3, C2f, [128]]  # 25 P4
+  - [[21, 25], 1, Detect, [nc]]  # 26 Detect(P3, P4)

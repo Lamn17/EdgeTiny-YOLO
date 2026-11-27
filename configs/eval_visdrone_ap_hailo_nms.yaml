@@ -1,0 +1,21 @@
+# AP evaluation, FP32 reference matched to the Hailo yolov8 NMS post-process (multi-label, per-class
+# NMS, <= 100 per class), used only for the Hailo INT8-vs-FP32 comparison. Otherwise = eval_visdrone_ap.yaml.
+name: visdrone_ap_eval_hailo_matched
+seed: 0
+dataset_config: datasets/visdrone.yaml          # relative to this file
+results_dir: ${DYSOD_RESULTS_DIR:-results}
+model:
+  name: yolov8n                       # candidate only; subject to export/compile checks per SDK
+  num_classes: 10
+  class_names: [pedestrian, people, bicycle, car, van, truck, tricycle, awning-tricycle, bus, motor]
+  base_input_hw: [640, 640]
+  conf_threshold: 0.001                # AP evaluation: keep low-confidence detections
+  nms_iou: 0.7
+  max_detections: 300
+  multi_label: true                  # Hailo NMS emits one box per (anchor, class)
+  max_per_class: 100                 # Hailo max_proposals_per_class
+  clip_boxes_to_image: true
+small_objects:
+  small_max_area_px: 1024            # COCO-style 32^2 in ORIGINAL pixels; declare harmonized bins separately
+  tiny_max_area_px: 256
+  match_iou: 0.5
